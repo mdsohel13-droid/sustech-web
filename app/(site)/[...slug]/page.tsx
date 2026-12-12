@@ -72,6 +72,11 @@ export default async function CatchAllPage({ params }: { params: Promise<Params>
             : {}),
         }}
       />
+      {/* Every page needs exactly one h1. A hero as the first block renders a
+          visible h1; if an admin arranges a page that does not start with a hero,
+          this visually-hidden h1 (the page title) guarantees one without changing
+          the design or producing a duplicate. */}
+      {page.layout?.[0]?.blockType !== "hero" && <h1 className="sr-only">{page.title}</h1>}
       <RenderBlocks blocks={page.layout} cardLayout={cardLayout} />
     </>
   );

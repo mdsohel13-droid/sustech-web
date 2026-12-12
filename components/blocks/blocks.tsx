@@ -924,12 +924,17 @@ function TeamMemberCard({
               "focus-visible:outline-brand hover:border-brand/30 focus:border-brand/30 cursor-pointer hover:-translate-y-0.5 hover:shadow-md focus:-translate-y-0.5 focus:shadow-md focus-visible:outline-2 focus-visible:-outline-offset-2",
           )}
         >
+          {/*
+           * Keyboard users focus this region to trigger the CSS focus-within bio
+           * reveal. It is a labelled focus target, not a button: the bio text is
+           * always in the DOM (collapsed visually, still read by screen readers),
+           * so no role="button"/aria-expanded (which would be misleading here).
+           * outline-none removes the default ring but focus-visible restores one.
+           */}
           <div
             tabIndex={hasBio ? 0 : -1}
-            role={hasBio ? "button" : undefined}
-            className="bg-surface-2 aspect-square w-full overflow-hidden focus:outline-none"
+            className="bg-surface-2 focus-visible:outline-brand aspect-square w-full overflow-hidden outline-none focus-visible:outline-2 focus-visible:-outline-offset-2"
             aria-label={hasBio ? `${m.name} — biography` : undefined}
-            aria-expanded={hasBio ? true : undefined}
           >
             {photo ? (
               // eslint-disable-next-line @next/next/no-img-element

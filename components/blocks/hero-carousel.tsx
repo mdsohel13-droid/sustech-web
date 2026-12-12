@@ -15,6 +15,7 @@
  * slide count and current position via aria-live.
  */
 
+import { useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -35,6 +36,7 @@ interface HeroCarouselProps {
 export function HeroCarousel({ items, interval = 5, className }: HeroCarouselProps) {
   const [active, setActive] = useState(0);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const reducedMotion = useReducedMotion();
 
   const advance = useCallback(
     (to: number) => {
@@ -43,14 +45,16 @@ export function HeroCarousel({ items, interval = 5, className }: HeroCarouselPro
     [items.length],
   );
 
-  // Auto-advance
+  // Auto-advance — paused when the viewer prefers reduced motion (WCAG 2.2.2:
+  // no un-pausable auto-updating content). They still see the first slide and
+  // can switch manually by clicking a dot.
   useEffect(() => {
-    if (items.length <= 1) return;
+    if (items.length <= 1 || reducedMotion) return;
     timerRef.current = setTimeout(() => advance(active + 1), interval * 1000);
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
     };
-  }, [active, advance, interval, items.length]);
+  }, [active, advance, interval, items.length, reducedMotion]);
 
   if (!items.length) return null;
 
@@ -102,9 +106,13 @@ export function HeroCarousel({ items, interval = 5, className }: HeroCarouselPro
       {items.length > 1 && (
         <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 gap-2">
           {items.map((_, i) => (
+            // tabIndex=-1: the carousel is a decorative aria-hidden background, so
+            // its dots must stay out of the tab order (no focusable controls inside
+            // aria-hidden — WCAG 4.1.2). Still clickable with a mouse.
             <button
               key={i}
               type="button"
+              tabIndex={-1}
               onClick={() => advance(i)}
               className={cn(
                 "h-1.5 rounded-full transition-all duration-300",

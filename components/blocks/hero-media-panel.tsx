@@ -133,6 +133,9 @@ export function HeroMediaPanel({ items, interval = 5, dark, className }: HeroMed
                 src={item.url}
                 alt={item.alt ?? ""}
                 loading={i === 0 ? "eager" : "lazy"}
+                // The first panel image sits beside the hero text above the fold and
+                // is often the LCP element on desktop — fetch it at high priority.
+                fetchPriority={i === 0 ? "high" : "auto"}
                 className="absolute inset-0 h-full w-full object-contain"
               />
             )}

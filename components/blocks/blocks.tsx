@@ -283,6 +283,10 @@ export async function HeroView({ block, isFirst }: { block: HeroBlock; isFirst: 
             <img
               src={bg.url}
               alt={bg.alt}
+              // LCP hint: if this full-bleed hero background is the largest paint,
+              // fetch it at high priority instead of default (eager) so it doesn't
+              // queue behind other requests.
+              fetchPriority="high"
               className={`absolute inset-0 -z-20 h-full w-full object-cover opacity-25 ${video ? "motion-reduce:opacity-30" : ""}`}
             />
           )}

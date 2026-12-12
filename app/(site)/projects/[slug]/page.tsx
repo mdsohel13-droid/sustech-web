@@ -61,6 +61,30 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const projectUrl = `${serverUrl}/projects/${p.slug}`;
   const sectorObj = p.sector && typeof p.sector === "object" ? p.sector : null;
 
+  // Absolute gallery image URLs for the CreativeWork `image` (helps Google Images
+  // + gives AI engines the visual evidence for the case study).
+  const galleryImages = (p.gallery ?? [])
+    .map((g) => (g.image && typeof g.image === "object" ? g.image.url : null))
+    .filter((u): u is string => Boolean(u))
+    .map((u) => (u.startsWith("http") ? u : `${serverUrl}${u}`));
+
+  // `about` = the sector + every service line delivered, each linked to its page,
+  // so the project resolves to those entities in the graph.
+  const aboutRefs = [
+    ...(sectorObj
+      ? [
+          {
+            "@type": "Thing",
+            name: sectorObj.title,
+            url: `${serverUrl}/solutions/${sectorObj.slug}`,
+          },
+        ]
+      : []),
+    ...(p.services ?? [])
+      .filter((s) => typeof s === "object" && s !== null)
+      .map((s) => ({ "@type": "Service", name: s.title, url: `${serverUrl}/services/${s.slug}` })),
+  ];
+
   return (
     <>
       {/* CreativeWork — mirrors only confirmed visible content (CLAUDE.md §6) */}
@@ -72,18 +96,17 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           name: p.name,
           abstract: p.summary,
           url: projectUrl,
+          ...(galleryImages.length ? { image: galleryImages } : {}),
           ...(p.year ? { dateCreated: String(p.year) } : {}),
           ...(p.location ? { locationCreated: { "@type": "Place", name: p.location } } : {}),
-          ...(sectorObj
-            ? {
-                about: {
-                  "@type": "Thing",
-                  name: sectorObj.title,
-                  url: `${serverUrl}/solutions/${sectorObj.slug}`,
-                },
-              }
-            : {}),
-          creator: { "@type": "Organization", name: "Sustech Technology Ltd", url: serverUrl },
+          ...(aboutRefs.length ? { about: aboutRefs } : {}),
+          // Tie the creator to the single Organization node declared site-wide.
+          creator: {
+            "@type": "Organization",
+            "@id": `${serverUrl}/#organization`,
+            name: "Sustech Technology Ltd",
+            url: serverUrl,
+          },
         }}
       />
       <section className="bg-ink-900 text-text-invert relative isolate overflow-hidden">

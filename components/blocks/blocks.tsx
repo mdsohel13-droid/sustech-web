@@ -1128,6 +1128,31 @@ export async function ProductShowcaseView({ block }: { block: ProductShowcaseBlo
   const products =
     block.source === "selected" ? objs<Product>(block.products) : await getFeaturedProducts();
   if (products.length === 0) return null;
+
+  // Product JSON-LD — tells search / AI engines which brands Sustech distributes.
+  // No `offers` node: there is no price in the CMS (retail is out of scope), and an
+  // Offer without a price is incomplete; brand + category + image is the honest set.
+  const productsLd = {
+    "@context": "https://schema.org",
+    "@graph": products.map((p) => {
+      const pImg = mediaUrl(p.image);
+      const image = pImg
+        ? pImg.url.startsWith("http")
+          ? pImg.url
+          : `${serverUrl}${pImg.url}`
+        : undefined;
+      return {
+        "@type": "Product",
+        name: p.title,
+        ...(p.brand ? { brand: { "@type": "Brand", name: p.brand } } : {}),
+        category: p.category,
+        description: p.summary,
+        ...(image ? { image } : {}),
+        ...(p.externalUrl ? { url: p.externalUrl } : {}),
+      };
+    }),
+  };
+
   return (
     <Section
       id="products"
@@ -1144,6 +1169,7 @@ export async function ProductShowcaseView({ block }: { block: ProductShowcaseBlo
       title={block.heading ?? undefined}
       lede={block.lede ?? undefined}
     >
+      <JsonLd data={productsLd} />
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {products.map((p, i) => {
           const img = mediaUrl(p.image);

@@ -198,31 +198,29 @@ export async function HeroView({ block, isFirst }: { block: HeroBlock; isFirst: 
   };
   const heroPad = heroPadding[heroHeight] ?? heroPadding.standard;
 
-  // Carousel mode: use client-side HeroCarousel component
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const isCarousel = (block as any).heroMode === "carousel";
+  // Carousel mode: use client-side HeroCarousel component. All fields below are
+  // on the generated HeroBlock type, so no casts are needed.
+  const isCarousel = block.heroMode === "carousel";
   const carouselItems: {
     url: string;
     mimeType?: string | null;
     alt?: string | null;
     caption?: string | null;
   }[] = isCarousel
-    ? // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      ((block as any).carouselItems ?? [])
-        .map((item: { media?: Record<string, unknown> | null; caption?: string | null }) => {
+    ? (block.carouselItems ?? [])
+        .map((item) => {
           const m = item.media;
-          if (!m || typeof m !== "object") return null;
+          if (!m || typeof m !== "object" || !m.url) return null;
           return {
-            url: String(m["url"] ?? ""),
-            mimeType: m["mimeType"] as string | null | undefined,
-            alt: m["alt"] as string | null | undefined,
+            url: m.url,
+            mimeType: m.mimeType,
+            alt: m.alt,
             caption: item.caption,
           };
         })
-        .filter(Boolean)
+        .filter((x): x is NonNullable<typeof x> => x !== null)
     : [];
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const intervalSec = (block as any).carouselInterval ?? 5;
+  const intervalSec = block.carouselInterval ?? 5;
 
   return (
     <section

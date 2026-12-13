@@ -1148,7 +1148,9 @@ export async function ProductShowcaseView({ block }: { block: ProductShowcaseBlo
         category: p.category,
         description: p.summary,
         ...(image ? { image } : {}),
-        ...(p.externalUrl ? { url: p.externalUrl } : {}),
+        // Canonical internal product page; the manufacturer/partner link (if any) is `sameAs`.
+        url: `${serverUrl}/products/${p.slug}`,
+        ...(p.externalUrl ? { sameAs: p.externalUrl } : {}),
       };
     }),
   };
@@ -1174,7 +1176,9 @@ export async function ProductShowcaseView({ block }: { block: ProductShowcaseBlo
         {products.map((p, i) => {
           const img = mediaUrl(p.image);
           const isExternal = Boolean(p.externalUrl);
-          const href = p.externalUrl || `#`;
+          // Every product now has a crawlable detail page; the card links there by default,
+          // or straight out to the manufacturer/partner site when an external URL is set.
+          const href = p.externalUrl || `/products/${p.slug}`;
           return (
             <li key={p.id}>
               <Reveal {...itemRevealProps(bs, i)} className="h-full">
@@ -1204,22 +1208,19 @@ export async function ProductShowcaseView({ block }: { block: ProductShowcaseBlo
                     )}
                     <h3 className="text-h3 text-ink-900 mt-1 font-semibold">{p.title}</h3>
                     {p.summary && <HoverRevealText className="mt-3">{p.summary}</HoverRevealText>}
-                    {p.externalUrl && (
-                      <span className="text-brand mt-4 inline-flex items-center gap-1.5 text-sm font-medium">
-                        Learn more <ArrowRight className="h-4 w-4" aria-hidden />
-                      </span>
-                    )}
+                    <span className="text-brand mt-4 inline-flex items-center gap-1.5 text-sm font-medium">
+                      {isExternal ? "Learn more" : "View product"}{" "}
+                      <ArrowRight className="h-4 w-4" aria-hidden />
+                    </span>
                   </div>
-                  {p.externalUrl && (
-                    <Link
-                      href={href}
-                      target={isExternal ? "_blank" : undefined}
-                      rel={isExternal ? "noopener noreferrer" : undefined}
-                      prefetch={false}
-                      aria-label={`${p.title} — open product page`}
-                      className="focus-visible:outline-brand absolute inset-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2"
-                    />
-                  )}
+                  <Link
+                    href={href}
+                    target={isExternal ? "_blank" : undefined}
+                    rel={isExternal ? "noopener noreferrer" : undefined}
+                    prefetch={false}
+                    aria-label={`${p.title} — ${isExternal ? "open partner page" : "view product"}`}
+                    className="focus-visible:outline-brand absolute inset-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2"
+                  />
                 </Card>
               </Reveal>
             </li>

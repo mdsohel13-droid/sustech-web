@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Sustech Technology Ltd</title>
+<meta name="claude:search" content="One-page company site for Sustech Technology Ltd, a Bangladesh EPC engineering firm (solar power, battery storage, electrical substations, lightning protection, energy efficiency and safety). Visitors read the services, proof figures and technology partners, and contact the company directly by WhatsApp, phone or email. Clean light layout with a deep-navy hero and True Blue, lime and gold brand accents; serves as the live landing page while the full website is upgraded." />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Sustech Technology Ltd — Chittagong-based EPC contractor for industrial solar, battery storage, electrical substations, lightning protection and energy efficiency across Bangladesh. Since 2017." />
+<meta name="theme-color" content="#0a1322" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" />
+<style>
+  :root {
+    --blue: #0073cf;
+    --blue-deep: #005aa6;
+    --lime: #32cd32;
+    --gold: #fcc200;
+    --ink: #0a1322;
+    --ink-2: #111f36;
+    --ground: #f5f8fc;
+    --surface: #ffffff;
+    --surface-2: #eef4fb;
+    --text: #17283e;
+    --text-soft: #51657f;
+    --muted: #7488a1;
+    --border: #dde7f2;
+    --border-strong: #c7d6e8;
+    --radius: 16px;
+    --shadow: 0 1px 2px rgba(10, 19, 34, 0.04), 0 10px 30px rgba(10, 19, 34, 0.07);
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+  a { color: var(--blue-deep); }
+  h1, h2, h3 { font-family: "Bricolage Grotesque", "Hanken Grotesk", sans-serif; letter-spacing: -0.02em; text-wrap: balance; margin: 0; }
+  .eyebrow {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-weight: 600; font-size: 15px; text-decoration: none;
+    padding: 13px 22px; border-radius: 11px; transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn svg { width: 18px; height: 18px; }
+  .btn-wa { background: var(--gold); color: #3a2c00; box-shadow: 0 6px 18px rgba(252,194,0,.32); }
+  .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(252,194,0,.42); }
+  .btn-ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.3); }
+  .btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,.06); }
+  .btn-solid { background: var(--blue); color: #fff; box-shadow: 0 6px 18px rgba(0,115,207,.3); }
+  .btn-solid:hover { transform: translateY(-2px); }
+
+  /* ---------- Top bar ---------- */
+  header.bar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(10,19,34,.9); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .word { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
+  .word .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(252,194,0,.18); }
+  .word b { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.01em; }
+  .word span { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.22em; color: #9fb4d4; }
+  .bar .cta { display: flex; align-items: center; gap: 14px; }
+  .bar .tel { color: #cdd9ea; text-decoration: none; font-weight: 600; font-size: 14px; }
+  @media (max-width: 620px) { .bar .tel { display: none; } .word span { display: none; } }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(1100px 500px at 78% -10%, rgba(0,115,207,.5), transparent 60%),
+      radial-gradient(760px 420px at 5% 110%, rgba(50,205,50,.18), transparent 60%),
+      linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 100%);
+    color: #fff;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size: 46px 46px; mask-image: radial-gradient(900px 500px at 70% 10%, #000, transparent 75%); opacity: .5;
+  }
+  .hero .wrap { position: relative; padding: 68px 22px 76px; }
+  .notice {
+    display: inline-flex; align-items: center; gap: 9px;
+    background: rgba(252,194,0,.12); border: 1px solid rgba(252,194,0,.35); color: #ffe9a8;
+    font-size: 13px; font-weight: 500; padding: 7px 14px; border-radius: 999px; margin-bottom: 26px;
+  }
+  .notice .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 0 rgba(252,194,0,.6); animation: pulse 2.2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(252,194,0,.55);} 70%{ box-shadow: 0 0 0 9px rgba(252,194,0,0);} 100%{ box-shadow:0 0 0 0 rgba(252,194,0,0);} }
+  .hero .eyebrow { color: #7fc0ff; }
+  .hero h1 { font-size: clamp(2.2rem, 6vw, 3.9rem); font-weight: 800; line-height: 1.02; margin: 16px 0 0; max-width: 16ch; }
+  .hero h1 .hl { color: var(--lime); }
+  .hero p.lede { font-size: clamp(1.05rem, 2.4vw, 1.3rem); color: #c6d6ec; max-width: 58ch; margin: 22px 0 0; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+  .trirule { display: flex; height: 6px; width: 180px; border-radius: 999px; overflow: hidden; margin-top: 40px; }
+  .trirule i { height: 100%; } .trirule i:nth-child(1){ flex:3; background: var(--blue);} .trirule i:nth-child(2){ flex:1; background: var(--lime);} .trirule i:nth-child(3){ flex:1; background: var(--gold);}
+
+  /* ---------- Proof ---------- */
+  .proof { background: var(--ink-2); color: #fff; border-top: 1px solid rgba(255,255,255,.07); }
+  .proof .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 32px 0; }
+  .proof .stat { text-align: center; padding: 10px; }
+  .proof .n { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1; letter-spacing: -0.02em; }
+  .proof .n span { color: var(--lime); font-size: .6em; }
+  .proof .l { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #9fb4d4; margin-top: 10px; }
+  @media (max-width: 620px) { .proof .grid { grid-template-columns: repeat(2, 1fr); gap: 4px 10px; } }
+
+  /* ---------- Section ---------- */
+  section.band { padding: 72px 0; }
+  .sec-head { max-width: 62ch; margin-bottom: 40px; }
+  .sec-head .eyebrow { color: var(--blue); }
+  .sec-head h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 700; margin-top: 12px; }
+  .sec-head p { color: var(--text-soft); margin: 14px 0 0; font-size: 1.08rem; }
+
+  /* services */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 900px){ .cards { grid-template-columns: repeat(2,1fr);} }
+  @media (max-width: 600px){ .cards { grid-template-columns: 1fr;} }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+  .card .ic { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--surface-2); color: var(--blue); margin-bottom: 18px; border: 1px solid var(--border); }
+  .card .ic svg { width: 24px; height: 24px; }
+  .card h3 { font-size: 1.22rem; font-weight: 700; color: var(--ink); }
+  .card p { color: var(--text-soft); font-size: .97rem; margin: 10px 0 14px; flex: 1; }
+  .card .std { font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: .04em; color: var(--blue-deep); background: var(--surface-2); border: 1px solid var(--border); border-radius: 7px; padding: 4px 9px; display: inline-block; }
+
+  /* sectors */
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 999px; padding: 9px 17px; font-weight: 600; font-size: .95rem; color: var(--text); }
+  .chip b { color: var(--blue); }
+
+  /* partners */
+  .partners { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .partners .wrap { padding: 44px 22px; }
+  .partners .lbl { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-align: center; margin-bottom: 24px; }
+  .logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 34px; }
+  .logos span { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 1.25rem; color: #466081; letter-spacing: -0.01em; transition: color .15s ease; }
+  .logos span:hover { color: var(--blue); }
+  .delivered { text-align: center; margin-top: 26px; color: var(--text-soft); font-size: .98rem; }
+  .delivered b { color: var(--ink); }
+
+  /* contact */
+  .contact { background: linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 100%); color: #fff; }
+  .contact .wrap { padding: 76px 22px; }
+  .contact .eyebrow { color: #7fc0ff; }
+  .contact h2 { font-size: clamp(1.9rem, 4.6vw, 2.9rem); font-weight: 800; margin: 12px 0 0; }
+  .contact p.sub { color: #c6d6ec; max-width: 56ch; margin: 16px 0 0; font-size: 1.1rem; }
+  .cgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 38px; }
+  @media (max-width: 760px){ .cgrid { grid-template-columns: 1fr; } }
+  .cc { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 22px; }
+  .cc .k { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #9fb4d4; }
+  .cc .v { font-size: 1.12rem; font-weight: 600; margin-top: 8px; word-break: break-word; }
+  .cc a { color: #fff; text-decoration: none; }
+  .cc a:hover { color: var(--gold); }
+  .contact .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+
+  footer { background: #060d18; color: #8ea3c0; }
+  footer .wrap { padding: 30px 22px; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; font-size: 13.5px; }
+  footer .word b { font-size: 16px; }
+  footer .trirule { width: 120px; margin: 0; height: 5px; }
+
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="word" href="#top" aria-label="Sustech Technology Ltd home">
+      <span class="dot" aria-hidden="true"></span>
+      <b>SUSTECH</b><span>TECHNOLOGY&nbsp;LTD</span>
+    </a>
+    <div class="cta">
+      <a class="tel" href="tel:+8801722002125">+880 1722-002125</a>
+      <a class="btn btn-wa" href="https://wa.me/8801722002125?text=Hi%20Sustech%2C%20I%27d%20like%20a%20consultation%20for..." target="_blank" rel="noopener">
+        <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 1.8 6.5L4 29l7.7-1.8A12 12 0 1016 3zm0 21.8a9.8 9.8 0 01-5-1.4l-.4-.2-3.7.9.9-3.6-.2-.4A9.8 9.8 0 1116 24.8zm5.4-7.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.5c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1 2.9 1.2 3c.1.2 2.1 3.2 5 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="notice"><span class="pulse" aria-hidden="true"></span> Our full website is being upgraded — reach us directly below, we respond fast.</span>
+      <p class="eyebrow">EPC Engineering · Bangladesh</p>
+      <h1>Powering Bangladesh's industry — <span class="hl">solar, electrical &amp; safety</span> engineering under one roof.</h1>
+      <p class="lede">Sustech Technology Ltd is a Chittagong-based EPC contractor delivering engineered solar, energy storage, electrical substations, lightning protection and energy efficiency to corporate, commercial and industrial clients — to IEC, BNBC and NFPA standards, with single-point accountability.</p>
+      <div class="actions">
+        <a class="btn btn-wa" href="https://wa.me/8801722002125?text=Hi%20Sustech%2C%20I%27d%20like%20a%20consultation%20for..." target="_blank" rel="noopener">
+          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 1.8 6.5L4 29l7.7-1.8A12 12 0 1016 3zm0 21.8a9.8 9.8 0 01-5-1.4l-.4-.2-3.7.9.9-3.6-.2-.4A9.8 9.8 0 1116 24.8zm5.4-7.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.5c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1 2.9 1.2 3c.1.2 2.1 3.2 5 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+          Request a consultation
+        </a>
+        <a class="btn btn-ghost" href="tel:+8801722002125">Call +880 1722-002125</a>
+      </div>
+      <div class="trirule" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <section class="proof" aria-label="Key figures">
+    <div class="wrap">
+      <div class="grid">
+        <div class="stat"><div class="n">9<span>yrs</span></div><div class="l">In operation · since 2017</div></div>
+        <div class="stat"><div class="n">175<span>+</span></div><div class="l">Clients served</div></div>
+        <div class="stat"><div class="n">103</div><div class="l">Projects delivered</div></div>
+        <div class="stat"><div class="n">1,650<span>kWp</span></div><div class="l">Solar installed</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">What we deliver</p>
+        <h2>Complete EPC — engineering, procurement &amp; construction, under one roof.</h2>
+        <p>From a single rooftop plant to a factory's full electrical and safety scope, delivered to standard, on time, and built to pass inspection.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="4"/></svg></div>
+          <h3>Solar &amp; Renewable</h3>
+          <p>On-grid (net metering), off-grid and hybrid solar PV from 1 kWp to utility scale — with Growatt inverters and JA Solar / Jinko panels, plus PPA and rooftop-lease options.</p>
+          <span class="std">SREDA net metering · IEC 62446</span>
+        </article>
+        <article class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M8 7V5h8v2M9 12h6M9 15h6"/></svg></div>
+          <h3>Energy Storage (BESS)</h3>
+          <p>Lithium LFP battery energy storage from portable units to utility scale — including 1.5 MW / 2.89 MWh systems — with Hithium cells, for backup, peak-shaving and reliability.</p>
+          <span class="std">LFP · IEC 62619</span>
+        </article>
+        <article class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V10l8-6 8 6v10M4 20h16M9 20v-5h6v5"/></svg></div>
+          <h3>Electrical EPC &amp; Substations</h3>
+          <p>Substation design and installation, HT/LT switchgear, transformers, PFI panels and busbar trunking — full industrial electrical scope with SLDs, BOQs and test reports.</p>
+          <span class="std">IEC 60364 · BNBC</span>
+        </article>
+        <article class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M13 2L5 14h5l-1 8 8-12h-5l1-8z"/></svg></div>
+          <h3>Lightning Protection &amp; Earthing</h3>
+          <p>Risk assessment, air-termination and down-conductor design, and earthing to sub-1&nbsp;ohm — protecting factories, high-rises and heritage sites from strike and surge.</p>
+          <span class="std">IEC 62305 · NFPA 780 · IEEE 80</span>
+        </article>
+        <article class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M6 6l1.5 1.5M16.5 16.5L18 18M18 6l-1.5 1.5M7.5 16.5L6 18"/></svg></div>
+          <h3>Energy Efficiency &amp; Smart Systems</h3>
+          <p>Industrial LED and solar street lighting, Atomberg BLDC fans (BEE 5-star) that cut fan power ~65%, energy audits, and fire-detection &amp; PA systems.</p>
+          <span class="std">ATEX IP65/66 · Energy audit</span>
+        </article>
+        <article class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+          <h3>Compliance &amp; Safety</h3>
+          <p>Documentation and remediation to pass ACCORD / RSC and DIFE electrical inspections, plus certified occupational safety training — the language evaluators screen on.</p>
+          <span class="std">RSC · DIFE · NEBOSH</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTORS -->
+  <section class="band" style="background:var(--surface-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Who we serve</p>
+        <h2>Engineered for corporate, commercial &amp; industrial Bangladesh.</h2>
+      </div>
+      <div class="chips">
+        <span class="chip">Garments &amp; <b>RMG</b></span>
+        <span class="chip">Government &amp; Public Sector</span>
+        <span class="chip">NGO &amp; UN Agencies</span>
+        <span class="chip">Industrial &amp; Chemical</span>
+        <span class="chip">Ports &amp; Logistics</span>
+        <span class="chip">Healthcare</span>
+        <span class="chip">Food Processing</span>
+        <span class="chip">Commercial &amp; Hospitality</span>
+        <span class="chip">Academic &amp; TVET</span>
+        <span class="chip">Heritage &amp; Cultural</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section class="partners">
+    <div class="wrap">
+      <p class="lbl">Authorised technology partners</p>
+      <div class="logos">
+        <span>Growatt</span><span>JA&nbsp;Solar</span><span>Jinko&nbsp;Solar</span><span>Hithium</span><span>Atomberg</span><span>Bureau&nbsp;Veritas</span>
+      </div>
+      <p class="delivered">Field delivery includes the <b>UN World Food Programme</b>, the <b>Commonwealth War Graves Commission</b>, <b>CUET</b>, and a 100&nbsp;kWp solar plant at <b>Eastport, Cumilla</b>.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="eyebrow">Start your project</p>
+      <h2>Tell us about your facility.</h2>
+      <p class="sub">A Sustech engineer will scope it with you — solar, electrical, LPS or energy efficiency — no obligation. Fastest reply is on WhatsApp.</p>
+      <div class="cgrid">
+        <div class="cc">
+          <div class="k">WhatsApp / Phone</div>
+          <div class="v"><a href="https://wa.me/8801722002125" target="_blank" rel="noopener">+880 1722-002125</a></div>
+          <div class="v" style="font-size:1rem;color:#c6d6ec;font-weight:500;margin-top:6px;">+880 1867-655599</div>
+        </div>
+        <div class="cc">
+          <div class="k">Email</div>
+          <div class="v"><a href="mailto:info@sustechltd.com">info@sustechltd.com</a></div>
+        </div>
+        <div class="cc">
+          <div class="k">Office</div>
+          <div class="v" style="font-weight:600;">Chattogram, Bangladesh</div>
+          <div class="v" style="font-size:1rem;color:#c6d6ec;font-weight:500;margin-top:6px;">Serving nationwide</div>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-wa" href="https://wa.me/8801722002125?text=Hi%20Sustech%2C%20I%27d%20like%20a%20consultation%20for..." target="_blank" rel="noopener">
+          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 1.8 6.5L4 29l7.7-1.8A12 12 0 1016 3zm0 21.8a9.8 9.8 0 01-5-1.4l-.4-.2-3.7.9.9-3.6-.2-.4A9.8 9.8 0 1116 24.8zm5.4-7.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.5c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1 2.9 1.2 3c.1.2 2.1 3.2 5 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+          Message us on WhatsApp
+        </a>
+        <a class="btn btn-solid" href="mailto:info@sustechltd.com?subject=Project%20enquiry">Email the team</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="word" href="#top" style="color:#fff;text-decoration:none;">
+      <span class="dot" aria-hidden="true"></span><b style="font-family:'Bricolage Grotesque',sans-serif;">SUSTECH</b>
+    </a>
+    <div>© 2026 Sustech Technology Ltd · EPC engineering since 2017 · Chattogram, Bangladesh</div>
+    <div class="trirule" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+</footer>
+
+</body>
+</html>

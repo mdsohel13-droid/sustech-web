@@ -3,37 +3,11 @@ import path from "node:path";
 import { getPayload } from "payload";
 import config from "../../payload.config";
 
-/* Minimal Lexical builders so we can author rich text in the seed. */
-const txt = (text: string, bold = false) => ({
-  type: "text",
-  text,
-  format: bold ? 1 : 0,
-  detail: 0,
-  mode: "normal",
-  style: "",
-  version: 1,
-});
-const para = (...children: unknown[]) => ({
-  type: "paragraph",
-  children,
-  direction: "ltr",
-  format: "",
-  indent: 0,
-  version: 1,
-  textFormat: 0,
-});
-const heading = (tag: "h2" | "h3", text: string) => ({
-  type: "heading",
-  tag,
-  children: [txt(text)],
-  direction: "ltr",
-  format: "",
-  indent: 0,
-  version: 1,
-});
-const doc = (...children: unknown[]) => ({
-  root: { type: "root", children, direction: "ltr", format: "", indent: 0, version: 1 },
-});
+/* Rich-text + link builders and the About page content live in shared modules so
+   the full seed and the targeted apply-about script never drift. */
+import { aboutData } from "./about-content";
+import { customLink, doc, heading, para, txt } from "./lexical";
+import { SECTOR_FAQS } from "./sector-faqs";
 
 const SERVICES = [
   {
@@ -93,18 +67,34 @@ const SERVICES = [
       "Fire detection and alarm systems, safety compliance and commissioning for industrial facilities.",
   },
   {
-    slug: "lighting-distribution",
-    title: "Lighting & Product Supply",
+    slug: "industrial-lighting",
+    title: "Industrial Lighting",
     icon: "lighting" as const,
     order: 8,
     summary:
-      "Energy-efficient industrial lighting and the supply of solar, BLDC fans, LED and electrical products.",
+      "Energy-efficient LED and solar lighting — high-bay, floodlight, street and architectural — engineered for lux, uptime and lower running cost.",
+  },
+  {
+    slug: "energy-saving-fans",
+    title: "Energy-Saving Fans",
+    icon: "fan" as const,
+    order: 9,
+    summary:
+      "Atomberg BLDC ceiling and industrial fans (sole Bangladesh distributor) — up to 65% less energy than conventional induction fans.",
+  },
+  {
+    slug: "lighting-distribution",
+    title: "Product Supply & Distribution",
+    icon: "electrical" as const,
+    order: 10,
+    summary:
+      "Authorised supply of solar modules, inverters, batteries, LED lighting, BLDC fans and electrical products from our partner brands.",
   },
   {
     slug: "training-safety",
     title: "OH&S Training",
     icon: "training" as const,
-    order: 9,
+    order: 11,
     summary:
       "Bureau Veritas channel-partner occupational health & safety, electrical safety and LOTO training.",
   },
@@ -112,7 +102,7 @@ const SERVICES = [
     slug: "consultancy",
     title: "Consultancy & Compliance",
     icon: "consultancy" as const,
-    order: 10,
+    order: 12,
     summary:
       "Energy audits (SREDA), compliance consultancy, e-GP tender support and engineering advisory.",
   },
@@ -333,15 +323,57 @@ const SERVICE_DETAIL: Record<
       },
     ],
   ),
-  "lighting-distribution": sd(
+  "industrial-lighting": sd(
     [
-      "Energy-efficient industrial and high-bay LED lighting and solar street lighting, plus supply and distribution of solar components, BLDC fans (Atomberg) and electrical products.",
+      "Energy-efficient industrial and architectural lighting — LED high-bay, floodlight, street, yard and solar lighting — designed to the required lux levels for factories, warehouses, yards and public spaces.",
     ],
-    "Lighting designed to required lux levels and energy-efficiency best practice.",
+    "Lighting designed to required lux levels (BNBC / illumination best practice) with energy-efficient LED and solar fixtures.",
     [
       {
-        question: "Are you an Atomberg distributor?",
-        answer: "Yes — Sustech is the sole distributor of Atomberg BLDC fans in Bangladesh.",
+        question: "What kinds of lighting does Sustech design and install?",
+        answer:
+          "LED high-bay and low-bay, floodlights, street and high-mast lighting, architectural and solar lighting — engineered to the required lux levels for the space.",
+      },
+      {
+        question: "How does efficient lighting cut running cost?",
+        answer:
+          "LED fixtures draw far less power than conventional lighting and last longer, cutting both energy and maintenance cost; solar lighting removes the running cost entirely for suitable outdoor areas.",
+      },
+    ],
+  ),
+  "energy-saving-fans": sd(
+    [
+      "Supply and installation of Atomberg BLDC ceiling and industrial fans — Sustech is the sole distributor for Bangladesh — for factories, offices, commercial and institutional spaces.",
+    ],
+    "BLDC (brushless DC) fan technology rated at up to 65% lower energy use than conventional induction fans.",
+    [
+      {
+        question: "How much energy do BLDC fans save?",
+        answer:
+          "Atomberg BLDC fans use up to 65% less energy than conventional induction fans while delivering the same airflow — the saving scales with the number of fans and running hours.",
+      },
+      {
+        question: "Is Sustech the official Atomberg distributor in Bangladesh?",
+        answer:
+          "Yes — Sustech is the sole distributor of Atomberg BLDC fans in Bangladesh, so products are supplied and warranted through official channels.",
+      },
+    ],
+  ),
+  "lighting-distribution": sd(
+    [
+      "Authorised supply and distribution of solar modules, inverters, batteries and energy-storage cabinets, LED lighting, BLDC fans and electrical products from our partner brands — Growatt, Hithium, Jinko, JA Solar, Atomberg and more.",
+    ],
+    "Genuine, warranty-backed products sourced through official distribution and authorised-dealer channels.",
+    [
+      {
+        question: "Which brands does Sustech supply?",
+        answer:
+          "Solar and inverters from Growatt, Jinko and JA Solar; energy storage from Hithium and IE Energy; BLDC fans from Atomberg (sole distributor); plus LED lighting and electrical products — all through official channels.",
+      },
+      {
+        question: "Can Sustech supply products without a full installation?",
+        answer:
+          "Yes — Sustech supplies and distributes genuine, warranty-backed products on their own, as well as installing them as part of a full EPC scope.",
       },
     ],
   ),
@@ -410,7 +442,7 @@ const SECTOR_DETAIL: Record<string, { challenges: unknown; serviceSlugs: string[
   ),
   commercial: cd(
     "Commercial buildings and hospitality balance running cost, occupant safety and code compliance — efficient electrical, solar and smart systems.",
-    ["electrical-epc", "solar-renewable", "lighting-distribution", "fire-safety"],
+    ["electrical-epc", "solar-renewable", "industrial-lighting", "fire-safety"],
   ),
   heritage: cd(
     "Heritage and cultural sites need sensitive, low-intrusion engineering — renewable energy and safety that respects irreplaceable structures.",
@@ -418,63 +450,8 @@ const SECTOR_DETAIL: Record<string, { challenges: unknown; serviceSlugs: string[
   ),
 };
 
-// --- About content (Brief Parts 2–5) ---------------------------------------
-const MISSION =
-  "To engineer a smarter, cleaner and safer built environment across Bangladesh — delivering " +
-  "energy-efficient, compliant and technology-forward solutions that help industries grow, " +
-  "communities thrive and the nation lead the clean-energy transition.";
-
-const VISION =
-  "To become South Asia's most trusted integrated energy-engineering brand — manufacturing our own " +
-  "products, powering microgrids and operating at scale across Bangladesh and beyond by 2032.";
-
-const VALUES = [
-  {
-    title: "Integrity",
-    body: "We never compromise on safety, compliance or honest advice.",
-  },
-  {
-    title: "Excellence",
-    body: "CUET-trained engineers, calibrated test equipment and international standards (IEC, NFPA, IEEE, BNBC).",
-  },
-  {
-    title: "Innovation",
-    body: "AI-powered proposals, IoT energy management and BESS technology — tomorrow's tools, today.",
-  },
-  {
-    title: "Partnership",
-    body: "We grow with our clients; 52 of our 175 relationships have become long-term accounts.",
-  },
-  {
-    title: "Sustainability",
-    body: "Every solar kWp we install reduces Bangladesh's carbon load. We mean it.",
-  },
-];
-
-const cert = (name: string, detail: string) => para(txt(`${name} — `, true), txt(detail));
-const CERTIFICATIONS = [
-  cert("RJSC Registered", "Private Limited Company (CH-12343/2017)."),
-  cert("TIN & VAT Registered", "Bangladesh NBR."),
-  cert("PWD Empanelled", "Public Works Department."),
-  cert("e-GP Registered", "Government eTendering platform."),
-  cert("SREDA Certified", "Energy Auditor (MD personal certification)."),
-  cert("BFSCD Certified", "Fire Safety Manager."),
-  cert("Bureau Veritas Channel Partner", "OH&S training."),
-  cert("Chittagong Chamber of Commerce", "Member."),
-  cert("ISO 9001", "In progress."),
-  cert("Standards compliance", "IEC · IEEE · NFPA · BNBC · NEC · ACCORD/RSC."),
-];
-
-const PARTNERSHIPS = [
-  cert("Atomberg Technologies", "Sole Distributor, Bangladesh (India)."),
-  cert("Growatt New Energy", "Authorized Distributor (China)."),
-  cert("Hithium Energy Storage", "Bangladesh Agent (China)."),
-  cert("Jinko Solar", "Authorized Dealer (China)."),
-  cert("JA Solar", "Authorized Dealer (China)."),
-  cert("Bureau Veritas", "Channel Partner — training (France)."),
-  cert("Fairmate", "Sole Distributor, Chittagong (BD/India)."),
-  cert("IE Energy", "Bangladesh Agent — BESS (China)."),
-];
+// About page content (mission, vision, values, certifications, partnerships and
+// the full block layout) now lives in ./about-content, imported as `aboutData`.
 
 const ENGINEER_BIO = "Field execution, LPS/earthing design and MEP works.";
 const TEAM = [
@@ -555,7 +532,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
   {
     name: "Syngenta Bangladesh — Multi-Line Account",
     sectorSlug: "industrial-chemical",
-    serviceSlugs: ["substation-hv", "inspection-testing", "lps-earthing", "lighting-distribution"],
+    serviceSlugs: ["substation-hv", "inspection-testing", "lps-earthing", "industrial-lighting"],
     summary:
       "Substation renovation, transformer testing, DIFE compliance, thermography and flood lighting — 18 jobs over five years for a long-term industrial account.",
     location: "Bangladesh",
@@ -774,13 +751,6 @@ const ARTICLES = [
   ),
 ];
 
-const customLink = (label: string, url: string, extra: Record<string, unknown> = {}) => ({
-  label,
-  type: "custom" as const,
-  url,
-  ...extra,
-});
-
 async function main(): Promise<void> {
   const payload = await getPayload({ config });
 
@@ -830,7 +800,11 @@ async function main(): Promise<void> {
     const serviceIds = (detail?.serviceSlugs ?? [])
       .map((sl) => serviceIdBySlug.get(sl))
       .filter((id): id is number => typeof id === "number");
-    const detailData = detail ? { challenges: detail.challenges, services: serviceIds } : {};
+    const faqs = SECTOR_FAQS[s.slug];
+    const detailData = {
+      ...(detail ? { challenges: detail.challenges, services: serviceIds } : {}),
+      ...(faqs ? { faqs } : {}),
+    };
     const found = await payload.find({
       collection: "sectors",
       where: { slug: { equals: s.slug } },
@@ -1497,116 +1471,12 @@ async function main(): Promise<void> {
     else await payload.update({ collection: "team", id: found.docs[0]!.id, data });
   }
 
-  const aboutLayout = [
-    {
-      blockType: "hero",
-      eyebrow: "About Sustech",
-      heading: "Smart Energy. Strong Engineering. Sustainable Solution.",
-      subhead:
-        "Sustech Technology Ltd is one of Bangladesh's integrated engineering and energy solutions " +
-        "companies — delivering Smart Energy, Strong Engineering and Sustainable Solutions since 2017.",
-      tone: "dark",
-      ctas: [
-        customLink("Request a Consultation", "/request-quote", { style: "primary" }),
-        customLink("See Our Projects", "/projects", { style: "secondary" }),
-      ],
-    },
-    {
-      blockType: "richText",
-      content: doc(
-        heading("h2", "Our story"),
-        para(
-          txt(
-            "Founded in Chattogram in September 2017 by Md. Sohel Sikder — a CUET-educated engineer, " +
-              "SREDA-certified Energy Auditor and Government-certified Fire Safety Manager — Sustech " +
-              "began with a single commitment: deliver world-class electrical engineering to " +
-              "Bangladesh's industrial heartland.",
-          ),
-        ),
-        para(
-          txt(
-            "Eight years and 175+ client relationships later, Sustech operates across four verticals: " +
-              "EPC & Electrical Works, Solar & Renewable Energy, Product Supply & Distribution, and " +
-              "Inspection, Testing & Compliance. The company holds e-GP registration, PWD empanelment, " +
-              "and references that span UN agencies (WFP), heritage institutions (CWGC / British " +
-              "Embassy) and Bangladesh's largest garments exporters.",
-          ),
-        ),
-        para(
-          txt(
-            "Headquartered in Chattogram's GEC corridor — the nerve centre of Bangladesh's engineering " +
-              "and export economy — Sustech serves 40+ active clients across Chittagong Division, " +
-              "Dhaka, Cox's Bazar and beyond.",
-          ),
-        ),
-      ),
-    },
-    {
-      blockType: "statsCounters",
-      appearance: "muted",
-      intro: "Eight years of engineering for Bangladesh's industrial sector.",
-      stats: [
-        { value: 175, suffix: "+", label: "Clients served" },
-        { value: 103, suffix: "+", label: "Projects executed" },
-        { value: 8, suffix: "+", label: "Years in operation" },
-        { value: 100, suffix: "+ kWp", label: "Solar installed" },
-      ],
-    },
-    {
-      blockType: "richText",
-      content: doc(
-        heading("h2", "Mission & vision"),
-        para(txt("Mission. ", true), txt(MISSION)),
-        para(txt("Vision. ", true), txt(VISION)),
-      ),
-    },
-    {
-      blockType: "steps",
-      eyebrow: "What we stand for",
-      heading: "Our values.",
-      steps: VALUES,
-    },
-    {
-      blockType: "teamGrid",
-      appearance: "muted",
-      source: "auto",
-      heading: "Leadership & team",
-      lede: "Engineers and leaders behind Sustech's projects.",
-    },
-    {
-      blockType: "richText",
-      content: doc(heading("h2", "Certifications & credentials"), ...CERTIFICATIONS),
-    },
-    {
-      blockType: "richText",
-      appearance: "muted",
-      content: doc(heading("h2", "Strategic partnerships"), ...PARTNERSHIPS),
-    },
-    {
-      blockType: "ctaBand",
-      heading: "Want to work with us?",
-      subhead: "Tell us about your project — our engineers will scope it with you, no obligation.",
-      ctas: [customLink("Request a Consultation", "/request-quote", { style: "primary" })],
-    },
-  ];
   const existingAbout = await payload.find({
     collection: "pages",
     where: { slug: { equals: "about" } },
     limit: 1,
     draft: true,
   });
-  const aboutData = {
-    title: "About",
-    slug: "about",
-    _status: "published" as const,
-    layout: aboutLayout,
-    seo: {
-      title: "About Sustech Technology Ltd — Engineering & Energy in Chattogram, Bangladesh",
-      description:
-        "Founded 2017 in Chattogram, Sustech delivers solar EPC, BESS, electrical works, lightning " +
-        "protection, substation and inspection & testing across Bangladesh — 175+ clients, 103+ projects.",
-    },
-  };
   if (existingAbout.docs.length > 0) {
     await payload.update({ collection: "pages", id: existingAbout.docs[0]!.id, data: aboutData });
   } else {

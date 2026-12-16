@@ -40,7 +40,9 @@ function page(title: string, body: string, status = 200) {
 }
 
 export async function GET(req: NextRequest) {
-  const token = new URL(req.url).searchParams.get("token");
+  // Default to "" so `token` is always a string (verifyApproval rejects "" →
+  // the guard below returns 410); avoids a non-null assertion in the form markup.
+  const token = new URL(req.url).searchParams.get("token") ?? "";
   const claims = verifyApproval(token);
   if (!claims)
     return page(
@@ -74,10 +76,10 @@ export async function GET(req: NextRequest) {
     `<h1>${verb}?</h1>
      <p><strong>${escapeHtml(title)}</strong> <span class="muted">(${claims.collection})</span></p>
      ${summary ? `<p class="muted">What changed:</p><div class="diff">${escapeHtml(summary)}</div>` : ""}
-     <form method="POST" action="/api/approve?token=${encodeURIComponent(token!)}" style="margin-top:1.25rem">
+     <form method="POST" action="/api/approve?token=${encodeURIComponent(token)}" style="margin-top:1.25rem">
        <button class="btn ${cls}" type="submit">${verb}</button>
      </form>
-     <p class="muted" style="margin-top:1rem"><a href="/api/approve/preview?token=${encodeURIComponent(token!)}">Preview the draft first →</a></p>`,
+     <p class="muted" style="margin-top:1rem"><a href="/api/approve/preview?token=${encodeURIComponent(token)}">Preview the draft first →</a></p>`,
   );
 }
 

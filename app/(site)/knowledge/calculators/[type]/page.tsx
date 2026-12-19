@@ -148,10 +148,10 @@ export default async function CalculatorPage({ params }: { params: Promise<{ typ
           {meta.standards && meta.standards.length > 0 && (
             <p className="mt-4 text-sm">
               <span className="text-text-invert-soft">Standards: </span>
-              {meta.standards.map((s, i) => (
+              {meta.standards.map((s, i, arr) => (
                 <span key={s}>
                   <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs">{s}</code>
-                  {i < meta.standards!.length - 1 && " "}
+                  {i < arr.length - 1 && " "}
                 </span>
               ))}
             </p>

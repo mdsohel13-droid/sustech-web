@@ -68,6 +68,56 @@ const nextConfig: NextConfig = {
     return [
       // Prevent a stray /home link from 404-ing (CMS slug is "home" but route is /)
       { source: "/home", destination: "/", permanent: true },
+
+      // --- Old Laravel site → new Next.js 301/308s (domain cutover) ---
+      // Preserve SEO equity from the retired old site; map is owner-approved
+      // (see marketing/old-site-redirects.md). No blanket catch-all → home.
+      { source: "/single/service/page/1", destination: "/services/lps-earthing", permanent: true },
+      { source: "/single/service/page/2", destination: "/services/fire-safety", permanent: true },
+      { source: "/single/service/page/4", destination: "/services/substation-hv", permanent: true },
+      {
+        source: "/single/service/page/5",
+        destination: "/services/inspection-testing",
+        permanent: true,
+      },
+      {
+        source: "/single/service/page/7",
+        destination: "/services/training-safety",
+        permanent: true,
+      },
+      {
+        source: "/single/service/page/8",
+        destination: "/services/solar-renewable",
+        permanent: true,
+      },
+      { source: "/single/service/page/9", destination: "/services", permanent: true },
+      {
+        source: "/single/service/page/10",
+        destination: "/services/electrical-epc",
+        permanent: true,
+      },
+      {
+        source: "/single/service/page/11",
+        destination: "/services/electrical-epc",
+        permanent: true,
+      },
+      {
+        source: "/single/service/page/12",
+        destination: "/services/electrical-epc",
+        permanent: true,
+      },
+      {
+        source: "/single/service/page/17",
+        destination: "/services/lighting-distribution",
+        permanent: true,
+      },
+      { source: "/about/page", destination: "/about", permanent: true },
+      { source: "/contact/page", destination: "/contact", permanent: true },
+      { source: "/service/page", destination: "/services", permanent: true },
+      { source: "/login", destination: "/", permanent: true },
+      { source: "/show/products/cart", destination: "/request-quote", permanent: true },
+      { source: "/all/products", destination: "/services", permanent: true },
+      { source: "/subcategory/products/:path*", destination: "/services", permanent: true },
     ];
   },
   async rewrites() {

@@ -54,15 +54,29 @@ export default async function CatchAllPage({ params }: { params: Promise<Params>
       <JsonLd
         data={{
           "@context": "https://schema.org",
-          "@type": "WebPage",
+          // The /about page is the authoritative page *about the organisation*, so
+          // type it as AboutPage and point its subject at the Organization node
+          // (emitted once in the root layout). This is a strong entity/GEO signal.
+          "@type": joined === "about" ? ["WebPage", "AboutPage"] : "WebPage",
           "@id": pageUrl,
           url: pageUrl,
           name: page.title,
           description: page.seo?.description || undefined,
           inLanguage: "en",
           isPartOf: { "@type": "WebSite", url: serverUrl },
+          ...(joined === "about"
+            ? {
+                about: { "@id": `${serverUrl}/#organization` },
+                mainEntity: { "@id": `${serverUrl}/#organization` },
+              }
+            : {}),
         }}
       />
+      {/* Every page needs exactly one h1. A hero as the first block renders a
+          visible h1; if an admin arranges a page that does not start with a hero,
+          this visually-hidden h1 (the page title) guarantees one without changing
+          the design or producing a duplicate. */}
+      {page.layout?.[0]?.blockType !== "hero" && <h1 className="sr-only">{page.title}</h1>}
       <RenderBlocks blocks={page.layout} cardLayout={cardLayout} />
     </>
   );

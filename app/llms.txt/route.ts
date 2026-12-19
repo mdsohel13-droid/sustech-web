@@ -21,6 +21,7 @@
 import {
   getArticles,
   getNewsItems,
+  getProducts,
   getProjects,
   getSectors,
   getServices,
@@ -34,11 +35,12 @@ const mdLink = (title: string, path: string, desc?: string | null) =>
   `- [${title}](${serverUrl}${path})${desc ? `: ${desc.replace(/\n/g, " ").trim()}` : ""}`;
 
 export async function GET() {
-  const [settings, services, sectors, projects, articles, newsItems] = await Promise.all([
+  const [settings, services, sectors, projects, products, articles, newsItems] = await Promise.all([
     getSiteSettings(),
     getServices(),
     getSectors(),
     getProjects(),
+    getProducts(),
     getArticles(),
     getNewsItems({ limit: 30 }),
   ]);
@@ -96,12 +98,34 @@ export async function GET() {
   lines.push(mdLink("Home", "/", "Overview of services, sectors, and completed EPC projects."));
   lines.push(
     mdLink(
+      "About",
+      "/about",
+      "Company profile — six capabilities in parallel (solar, BESS, electrical EPC, industrial " +
+        "lighting, energy-saving fans, electrical compliance), founding, certifications and partners.",
+    ),
+  );
+  lines.push(
+    mdLink(
+      "Capabilities",
+      "/capabilities",
+      "Full EPC engineering capability across all service lines for C&I clients.",
+    ),
+  );
+  lines.push(
+    mdLink(
       "Request a Consultation",
       "/request-quote",
       "Project enquiry and RFQ form — no obligation.",
     ),
   );
   lines.push(mdLink("Projects", "/projects", "All completed EPC project case studies."));
+  lines.push(
+    mdLink(
+      "Products & Distribution",
+      "/products",
+      "Engineered products Sustech supplies and installs — BLDC fans, solar & storage, lighting, safety systems.",
+    ),
+  );
   lines.push(mdLink("Knowledge Hub", "/knowledge", "Technical articles and engineering guides."));
   lines.push(mdLink("Contact", "/contact", "Office address, phone, and email."));
   lines.push(``);
@@ -132,6 +156,16 @@ export async function GET() {
     lines.push(``);
     for (const p of projects) {
       lines.push(mdLink(p.name, `/projects/${p.slug}`, p.summary));
+    }
+    lines.push(``);
+  }
+
+  // ── Products ──────────────────────────────────────────────────────────────
+  if (products.length > 0) {
+    lines.push(`## Products & distribution`);
+    lines.push(``);
+    for (const p of products) {
+      lines.push(mdLink(p.title, `/products/${p.slug}`, p.summary));
     }
     lines.push(``);
   }

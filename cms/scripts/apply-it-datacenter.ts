@@ -19,6 +19,7 @@
  */
 import "./load-env";
 import { getPayload } from "payload";
+import type { Payload } from "payload";
 import config from "../../payload.config";
 import { doc, para, heading, bullets, txt, customLink } from "./lexical";
 
@@ -200,9 +201,11 @@ const IT_SOLUTIONS = {
 
 const NEW_SERVICES = [DATA_CENTER, IT_SOLUTIONS];
 
-async function main(): Promise<void> {
-  const payload = await getPayload({ config });
-
+/**
+ * Core logic — reused by seed.ts (the source of truth) so a fresh seed produces
+ * the exact same result as this one-time apply on a live DB. Idempotent.
+ */
+export async function applyItDatacenter(payload: Payload): Promise<void> {
   // 1) Does either new service already exist? (Controls the one-time order shift.)
   const slugs = NEW_SERVICES.map((s) => s.base.slug);
   const already = await payload.find({
@@ -308,9 +311,17 @@ async function main(): Promise<void> {
   payload.logger.info("apply-it-datacenter: done.");
 }
 
-main()
-  .then(() => process.exit(0))
-  .catch((err) => {
-    console.error(err);
-    process.exit(1);
-  });
+async function main(): Promise<void> {
+  const payload = await getPayload({ config });
+  await applyItDatacenter(payload);
+}
+
+// Auto-run only when executed directly (not when imported by seed.ts).
+if (process.argv[1]?.includes("apply-it-datacenter")) {
+  main()
+    .then(() => process.exit(0))
+    .catch((err) => {
+      console.error(err);
+      process.exit(1);
+    });
+}

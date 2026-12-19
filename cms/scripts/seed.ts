@@ -6,6 +6,7 @@ import config from "../../payload.config";
 /* Rich-text + link builders and the About page content live in shared modules so
    the full seed and the targeted apply-about script never drift. */
 import { aboutData } from "./about-content";
+import { applyItDatacenter } from "./apply-it-datacenter";
 import { customLink, doc, heading, para, txt } from "./lexical";
 import { SECTOR_FAQS } from "./sector-faqs";
 
@@ -1030,6 +1031,10 @@ async function main(): Promise<void> {
     },
   });
 
+  // Flagship IT & Data-Center services + their nav tabs/dropdown/footer entries.
+  // Reuses the exact apply logic so a fresh seed matches the live DB. Idempotent.
+  await applyItDatacenter(payload);
+
   // --- Hero media (committed seed asset → CMS media) -----------------------
   const heroAlt =
     "Sustech engineers installing rooftop solar on a factory roof in Chittagong, Bangladesh";
@@ -1313,7 +1318,7 @@ async function main(): Promise<void> {
       blockType: "servicesGrid",
       source: "auto",
       heading: "End-to-end engineering, under one roof.",
-      lede: "Ten service lines covering an industrial facility's power, energy, safety and compliance — from design to commissioning.",
+      lede: "Service lines covering an industrial facility's power, energy, safety, IT and data-center needs — from design to commissioning.",
     },
     {
       blockType: "sectorTiles",

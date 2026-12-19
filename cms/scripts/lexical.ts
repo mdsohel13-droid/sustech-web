@@ -34,6 +34,29 @@ export const heading = (tag: "h2" | "h3", text: string) => ({
   version: 1,
 });
 
+export const listItem = (text: string, value: number) => ({
+  type: "listitem",
+  value,
+  children: [txt(text)],
+  direction: "ltr",
+  format: "",
+  indent: 0,
+  version: 1,
+});
+
+/** Unordered bullet list — each argument is one list item's text. */
+export const bullets = (...items: string[]) => ({
+  type: "list",
+  listType: "bullet",
+  tag: "ul",
+  start: 1,
+  children: items.map((t, i) => listItem(t, i + 1)),
+  direction: "ltr",
+  format: "",
+  indent: 0,
+  version: 1,
+});
+
 export const doc = (...children: unknown[]) => ({
   root: { type: "root", children, direction: "ltr", format: "", indent: 0, version: 1 },
 });

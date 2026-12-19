@@ -42,6 +42,8 @@ export const Services: CollectionConfig = {
             { label: "Energy-Saving Fans", value: "fan" },
             { label: "Training", value: "training" },
             { label: "Consultancy", value: "consultancy" },
+            { label: "Data-Center", value: "datacenter" },
+            { label: "IT Solutions", value: "it" },
           ],
           admin: { width: "50%" },
         },

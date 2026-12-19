@@ -20,6 +20,7 @@ import * as migration_20260613_160000_calculatorembed_calctype from "./20260613_
 import * as migration_20260626_170000_sector_funnel from "./20260626_170000_sector_funnel";
 import * as migration_20260723_180000_chatbot_provider_growthos from "./20260723_180000_chatbot_provider_growthos";
 import * as migration_20261017_190000_service_icon_fan from "./20261017_190000_service_icon_fan";
+import * as migration_20261219_200000_service_icon_it_datacenter from "./20261219_200000_service_icon_it_datacenter";
 
 export const migrations = [
   {
@@ -131,5 +132,10 @@ export const migrations = [
     up: migration_20261017_190000_service_icon_fan.up,
     down: migration_20261017_190000_service_icon_fan.down,
     name: "20261017_190000_service_icon_fan",
+  },
+  {
+    up: migration_20261219_200000_service_icon_it_datacenter.up,
+    down: migration_20261219_200000_service_icon_it_datacenter.down,
+    name: "20261219_200000_service_icon_it_datacenter",
   },
 ];

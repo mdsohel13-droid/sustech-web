@@ -18,10 +18,23 @@
  *   # rebuild + restart so the new /services/* pages and nav render
  */
 import "./load-env";
+import path from "node:path";
 import { getPayload } from "payload";
 import type { Payload } from "payload";
 import config from "../../payload.config";
 import { doc, para, heading, bullets, txt, customLink } from "./lexical";
+
+/** One committed hero image per flagship service (CMS-owned; admin can swap any time). */
+const SERVICE_HEROES: Record<string, { alt: string; file: string }> = {
+  "data-center-solutions": {
+    alt: "A modern enterprise data center cold aisle — rows of server racks lit with blue LED accent lighting",
+    file: "cms/seed-assets/service-data-center-solutions.jpg",
+  },
+  "it-solutions": {
+    alt: "A network rack with neatly organised blue and white structured cabling, switches and patch panels",
+    file: "cms/seed-assets/service-it-solutions.jpg",
+  },
+};
 
 const DATA_CENTER = {
   base: {
@@ -250,6 +263,38 @@ export async function applyItDatacenter(payload: Payload): Promise<void> {
       await payload.create({ collection: "services", data: { ...base, ...detail } });
       payload.logger.info(`apply-it-datacenter: created ${base.slug}.`);
     }
+  }
+
+  // 3b) Attach a committed hero image to each flagship (idempotent; never clobbers
+  //     a hero an admin has already set in /admin).
+  for (const { base } of NEW_SERVICES) {
+    const hero = SERVICE_HEROES[base.slug];
+    if (!hero) continue;
+    const svc = (
+      await payload.find({
+        collection: "services",
+        where: { slug: { equals: base.slug } },
+        limit: 1,
+        depth: 0,
+      })
+    ).docs[0];
+    if (!svc || svc.heroImage) continue;
+    const foundMedia = await payload.find({
+      collection: "media",
+      where: { alt: { equals: hero.alt } },
+      limit: 1,
+    });
+    const mediaId =
+      foundMedia.docs[0]?.id ??
+      (
+        await payload.create({
+          collection: "media",
+          data: { alt: hero.alt },
+          filePath: path.resolve(hero.file),
+        })
+      ).id;
+    await payload.update({ collection: "services", id: svc.id, data: { heroImage: mediaId } });
+    payload.logger.info(`apply-it-datacenter: attached hero to ${base.slug}.`);
   }
 
   // 4) Navigation: add top-level tabs, pin to the Services mega-menu, and footer.

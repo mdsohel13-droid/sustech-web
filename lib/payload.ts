@@ -315,6 +315,21 @@ export const getProducts = cache(async (): Promise<Product[]> => {
   }
 });
 
+export const getProductBySlug = cache(async (slug: string): Promise<Product | null> => {
+  try {
+    const payload = await getPayloadClient();
+    const res = await payload.find({
+      collection: "products",
+      depth: 1,
+      limit: 1,
+      where: { slug: { equals: slug } },
+    });
+    return res.docs[0] ?? null;
+  } catch {
+    return null;
+  }
+});
+
 export const getFeaturedProducts = cache(async (limit = 6): Promise<Product[]> => {
   try {
     const payload = await getPayloadClient();

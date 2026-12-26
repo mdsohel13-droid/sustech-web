@@ -198,31 +198,29 @@ export async function HeroView({ block, isFirst }: { block: HeroBlock; isFirst: 
   };
   const heroPad = heroPadding[heroHeight] ?? heroPadding.standard;
 
-  // Carousel mode: use client-side HeroCarousel component
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const isCarousel = (block as any).heroMode === "carousel";
+  // Carousel mode: use client-side HeroCarousel component. All fields below are
+  // on the generated HeroBlock type, so no casts are needed.
+  const isCarousel = block.heroMode === "carousel";
   const carouselItems: {
     url: string;
     mimeType?: string | null;
     alt?: string | null;
     caption?: string | null;
   }[] = isCarousel
-    ? // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      ((block as any).carouselItems ?? [])
-        .map((item: { media?: Record<string, unknown> | null; caption?: string | null }) => {
+    ? (block.carouselItems ?? [])
+        .map((item) => {
           const m = item.media;
-          if (!m || typeof m !== "object") return null;
+          if (!m || typeof m !== "object" || !m.url) return null;
           return {
-            url: String(m["url"] ?? ""),
-            mimeType: m["mimeType"] as string | null | undefined,
-            alt: m["alt"] as string | null | undefined,
+            url: m.url,
+            mimeType: m.mimeType,
+            alt: m.alt,
             caption: item.caption,
           };
         })
-        .filter(Boolean)
+        .filter((x): x is NonNullable<typeof x> => x !== null)
     : [];
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const intervalSec = (block as any).carouselInterval ?? 5;
+  const intervalSec = block.carouselInterval ?? 5;
 
   return (
     <section
@@ -285,6 +283,10 @@ export async function HeroView({ block, isFirst }: { block: HeroBlock; isFirst: 
             <img
               src={bg.url}
               alt={bg.alt}
+              // LCP hint: if this full-bleed hero background is the largest paint,
+              // fetch it at high priority instead of default (eager) so it doesn't
+              // queue behind other requests.
+              fetchPriority="high"
               className={`absolute inset-0 -z-20 h-full w-full object-cover opacity-25 ${video ? "motion-reduce:opacity-30" : ""}`}
             />
           )}
@@ -926,12 +928,17 @@ function TeamMemberCard({
               "focus-visible:outline-brand hover:border-brand/30 focus:border-brand/30 cursor-pointer hover:-translate-y-0.5 hover:shadow-md focus:-translate-y-0.5 focus:shadow-md focus-visible:outline-2 focus-visible:-outline-offset-2",
           )}
         >
+          {/*
+           * Keyboard users focus this region to trigger the CSS focus-within bio
+           * reveal. It is a labelled focus target, not a button: the bio text is
+           * always in the DOM (collapsed visually, still read by screen readers),
+           * so no role="button"/aria-expanded (which would be misleading here).
+           * outline-none removes the default ring but focus-visible restores one.
+           */}
           <div
             tabIndex={hasBio ? 0 : -1}
-            role={hasBio ? "button" : undefined}
-            className="bg-surface-2 aspect-square w-full overflow-hidden focus:outline-none"
+            className="bg-surface-2 focus-visible:outline-brand aspect-square w-full overflow-hidden outline-none focus-visible:outline-2 focus-visible:-outline-offset-2"
             aria-label={hasBio ? `${m.name} — biography` : undefined}
-            aria-expanded={hasBio ? true : undefined}
           >
             {photo ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -991,6 +998,29 @@ export async function TeamGridView({
       : [];
   const showGroups = grouped.length > 1;
 
+  // Person JSON-LD for each visible member, tied to the site-wide Organization
+  // (worksFor → #organization). A strong entity/GEO signal: it resolves the
+  // leadership team to Sustech in the knowledge graph. Mirrors visible content only.
+  const orgId = `${serverUrl}/#organization`;
+  const peopleLd = {
+    "@context": "https://schema.org",
+    "@graph": visible.map((m) => {
+      const photo = mediaUrl(m.photo);
+      const image = photo
+        ? photo.url.startsWith("http")
+          ? photo.url
+          : `${serverUrl}${photo.url}`
+        : undefined;
+      return {
+        "@type": "Person",
+        name: m.name,
+        jobTitle: m.role,
+        worksFor: { "@id": orgId },
+        ...(image ? { image } : {}),
+      };
+    }),
+  };
+
   return (
     <Section
       tone={bs.tone}
@@ -1006,6 +1036,7 @@ export async function TeamGridView({
       title={block.heading ?? undefined}
       lede={block.lede ?? undefined}
     >
+      <JsonLd data={peopleLd} />
       {showGroups ? (
         <div className="space-y-12 md:space-y-16">
           {grouped.map((g) => (
@@ -1097,6 +1128,33 @@ export async function ProductShowcaseView({ block }: { block: ProductShowcaseBlo
   const products =
     block.source === "selected" ? objs<Product>(block.products) : await getFeaturedProducts();
   if (products.length === 0) return null;
+
+  // Product JSON-LD — tells search / AI engines which brands Sustech distributes.
+  // No `offers` node: there is no price in the CMS (retail is out of scope), and an
+  // Offer without a price is incomplete; brand + category + image is the honest set.
+  const productsLd = {
+    "@context": "https://schema.org",
+    "@graph": products.map((p) => {
+      const pImg = mediaUrl(p.image);
+      const image = pImg
+        ? pImg.url.startsWith("http")
+          ? pImg.url
+          : `${serverUrl}${pImg.url}`
+        : undefined;
+      return {
+        "@type": "Product",
+        name: p.title,
+        ...(p.brand ? { brand: { "@type": "Brand", name: p.brand } } : {}),
+        category: p.category,
+        description: p.summary,
+        ...(image ? { image } : {}),
+        // Canonical internal product page; the manufacturer/partner link (if any) is `sameAs`.
+        url: `${serverUrl}/products/${p.slug}`,
+        ...(p.externalUrl ? { sameAs: p.externalUrl } : {}),
+      };
+    }),
+  };
+
   return (
     <Section
       id="products"
@@ -1113,11 +1171,14 @@ export async function ProductShowcaseView({ block }: { block: ProductShowcaseBlo
       title={block.heading ?? undefined}
       lede={block.lede ?? undefined}
     >
+      <JsonLd data={productsLd} />
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {products.map((p, i) => {
           const img = mediaUrl(p.image);
           const isExternal = Boolean(p.externalUrl);
-          const href = p.externalUrl || `#`;
+          // Every product now has a crawlable detail page; the card links there by default,
+          // or straight out to the manufacturer/partner site when an external URL is set.
+          const href = p.externalUrl || `/products/${p.slug}`;
           return (
             <li key={p.id}>
               <Reveal {...itemRevealProps(bs, i)} className="h-full">
@@ -1147,22 +1208,19 @@ export async function ProductShowcaseView({ block }: { block: ProductShowcaseBlo
                     )}
                     <h3 className="text-h3 text-ink-900 mt-1 font-semibold">{p.title}</h3>
                     {p.summary && <HoverRevealText className="mt-3">{p.summary}</HoverRevealText>}
-                    {p.externalUrl && (
-                      <span className="text-brand mt-4 inline-flex items-center gap-1.5 text-sm font-medium">
-                        Learn more <ArrowRight className="h-4 w-4" aria-hidden />
-                      </span>
-                    )}
+                    <span className="text-brand mt-4 inline-flex items-center gap-1.5 text-sm font-medium">
+                      {isExternal ? "Learn more" : "View product"}{" "}
+                      <ArrowRight className="h-4 w-4" aria-hidden />
+                    </span>
                   </div>
-                  {p.externalUrl && (
-                    <Link
-                      href={href}
-                      target={isExternal ? "_blank" : undefined}
-                      rel={isExternal ? "noopener noreferrer" : undefined}
-                      prefetch={false}
-                      aria-label={`${p.title} — open product page`}
-                      className="focus-visible:outline-brand absolute inset-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2"
-                    />
-                  )}
+                  <Link
+                    href={href}
+                    target={isExternal ? "_blank" : undefined}
+                    rel={isExternal ? "noopener noreferrer" : undefined}
+                    prefetch={false}
+                    aria-label={`${p.title} — ${isExternal ? "open partner page" : "view product"}`}
+                    className="focus-visible:outline-brand absolute inset-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2"
+                  />
                 </Card>
               </Reveal>
             </li>

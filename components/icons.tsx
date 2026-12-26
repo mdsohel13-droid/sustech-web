@@ -5,13 +5,16 @@ import {
   Castle,
   ClipboardCheck,
   Factory,
+  Fan,
   Flame,
   Globe,
   GraduationCap,
   HeartPulse,
   Landmark,
   Lightbulb,
+  Network,
   PlugZap,
+  Server,
   ShieldCheck,
   Shirt,
   Sun,
@@ -31,8 +34,11 @@ export type ServiceIconKey =
   | "substation"
   | "fire"
   | "lighting"
+  | "fan"
   | "training"
-  | "consultancy";
+  | "consultancy"
+  | "datacenter"
+  | "it";
 
 /** Sector icon keys — must match the `icon` select options in cms/collections/sectors.ts. */
 export type SectorIconKey =
@@ -56,8 +62,11 @@ export const serviceIcons: Record<ServiceIconKey, LucideIcon> = {
   substation: PlugZap,
   fire: Flame,
   lighting: Lightbulb,
+  fan: Fan,
   training: GraduationCap,
   consultancy: ClipboardCheck,
+  datacenter: Server,
+  it: Network,
 };
 
 export const sectorIcons: Record<SectorIconKey, LucideIcon> = {

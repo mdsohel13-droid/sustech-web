@@ -33,7 +33,7 @@ function Field({
       <label htmlFor={id} className="text-ink-900 mb-1.5 block text-sm font-medium">
         {label}
         {required && (
-          <span className="text-solar-600 ml-0.5" aria-hidden>
+          <span className="ml-0.5 text-red-700" aria-hidden>
             *
           </span>
         )}
@@ -50,7 +50,7 @@ function Field({
         className={inputClass}
       />
       {error && (
-        <p id={errId} className="text-solar-600 mt-1 text-sm">
+        <p id={errId} className="mt-1 text-sm text-red-700">
           {error}
         </p>
       )}
@@ -140,7 +140,7 @@ export function RfqForm({ services, sourcePath }: { services: string[]; sourcePa
       <div>
         <label htmlFor={msgId} className="text-ink-900 mb-1.5 block text-sm font-medium">
           About your project
-          <span className="text-solar-600 ml-0.5" aria-hidden>
+          <span className="ml-0.5 text-red-700" aria-hidden>
             *
           </span>
         </label>
@@ -156,7 +156,7 @@ export function RfqForm({ services, sourcePath }: { services: string[]; sourcePa
           placeholder="Scope, scale, timeline, location, and anything else that helps us scope it."
         />
         {state.errors?.message && (
-          <p id={`${msgId}-err`} className="text-solar-600 mt-1 text-sm">
+          <p id={`${msgId}-err`} className="mt-1 text-sm text-red-700">
             {state.errors.message}
           </p>
         )}

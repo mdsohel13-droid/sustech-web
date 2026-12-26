@@ -3,6 +3,7 @@ import {
   getArticles,
   getKnowledgeResources,
   getNewsItems,
+  getProducts,
   getProjects,
   getPublishedPageSlugs,
   getSectors,
@@ -20,16 +21,25 @@ const lastMod = (v: unknown): Date | undefined => {
 };
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [pageSlugs, services, sectors, projects, articles, newsItems, knowledgeResources] =
-    await Promise.all([
-      getPublishedPageSlugs(),
-      getServices(),
-      getSectors(),
-      getProjects(),
-      getArticles(),
-      getNewsItems(),
-      getKnowledgeResources(),
-    ]);
+  const [
+    pageSlugs,
+    services,
+    sectors,
+    projects,
+    products,
+    articles,
+    newsItems,
+    knowledgeResources,
+  ] = await Promise.all([
+    getPublishedPageSlugs(),
+    getServices(),
+    getSectors(),
+    getProjects(),
+    getProducts(),
+    getArticles(),
+    getNewsItems(),
+    getKnowledgeResources(),
+  ]);
 
   const url = (path: string) => `${serverUrl}${path}`;
 
@@ -50,10 +60,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const fixed: MetadataRoute.Sitemap = [
     { url: url("/"), lastModified: newestAll, changeFrequency: "weekly", priority: 1 },
     {
+      url: url("/services"),
+      lastModified: newest(services),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: url("/solutions"),
+      lastModified: newest(sectors),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: url("/projects"),
       lastModified: newest(projects),
       changeFrequency: "weekly",
       priority: 0.8,
+    },
+    {
+      url: url("/products"),
+      lastModified: newest(products),
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
     {
       url: url("/knowledge"),
@@ -88,6 +116,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const projectUrls: MetadataRoute.Sitemap = projects.map((p) => ({
     url: url(`/projects/${p.slug}`),
+    lastModified: lastMod(p.updatedAt),
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  const productUrls: MetadataRoute.Sitemap = products.map((p) => ({
+    url: url(`/products/${p.slug}`),
     lastModified: lastMod(p.updatedAt),
     changeFrequency: "monthly",
     priority: 0.6,
@@ -128,6 +163,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...serviceUrls,
     ...sectorUrls,
     ...projectUrls,
+    ...productUrls,
     ...articleUrls,
     ...newsUrls,
     ...calcUrls,

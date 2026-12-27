@@ -27,6 +27,7 @@
     "apply:sector-faqs": "node --import jiti/register cms/scripts/apply-sector-faqs.ts",
     "apply:services": "node --import jiti/register cms/scripts/apply-services.ts",
     "apply:it-datacenter": "node --import jiti/register cms/scripts/apply-it-datacenter.ts",
+    "apply:seo-content": "node --import jiti/register cms/scripts/apply-seo-content.ts",
     "seed:sources": "node --import jiti/register cms/scripts/seed-sources.ts",
     "seed:leadengine": "node --import jiti/register cms/scripts/seed-leadengine.ts",
     "seed:calculators": "node --import jiti/register cms/scripts/seed-calculators.ts",
